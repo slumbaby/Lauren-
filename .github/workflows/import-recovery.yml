@@ -41,6 +41,11 @@ jobs:
 
           echo "Lauren recovery files are present."
 
+      - name: Remove recovered workflow files
+        run: |
+          rm -f .github/workflows/verify.yml
+          rm -f .github/workflows/import-recovery.yml
+
       - name: Commit recovered Lauren source
         run: |
           git config user.name "github-actions[bot]"
