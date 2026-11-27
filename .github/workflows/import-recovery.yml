@@ -22,21 +22,22 @@ jobs:
           test -f LAUREN_REPOSITORY_BOOTSTRAP.zip
           mkdir -p .recovery_extract
           unzip -q -o LAUREN_REPOSITORY_BOOTSTRAP.zip -d .recovery_extract
-
           cp -a .recovery_extract/. ./
-
           rm -rf .recovery_extract
           rm -f LAUREN_REPOSITORY_BOOTSTRAP.zip
 
       - name: Verify recovered files
         run: |
-          echo "=== RECOVERED FILE STRUCTURE ==="
+          echo "=== RECOVERED LAUREN FILES ==="
           find . -maxdepth 4 -type f | sort
-          echo "=== END RECOVERED FILE STRUCTURE ==="
+          echo "=== END RECOVERED LAUREN FILES ==="
 
-          test -f index.html
           test -f TEST_REPORT.md
           test -f docs/CURRENT_RECOVERY_CHECKPOINT.md
+          test -d src
+          test -d tests
+          test -d memory
+          test -d recovery
 
           echo "Lauren recovery files are present."
 
