@@ -30,9 +30,14 @@ jobs:
 
       - name: Verify recovered files
         run: |
+          echo "=== RECOVERED FILE STRUCTURE ==="
+          find . -maxdepth 4 -type f | sort
+          echo "=== END RECOVERED FILE STRUCTURE ==="
+
           test -f index.html
           test -f TEST_REPORT.md
           test -f docs/CURRENT_RECOVERY_CHECKPOINT.md
+
           echo "Lauren recovery files are present."
 
       - name: Commit recovered Lauren source
