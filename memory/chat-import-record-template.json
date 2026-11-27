@@ -1,0 +1,25 @@
+{
+  "platform": "lauren-interface",
+  "conversation_id": "REPLACE_WITH_ORIGINAL_ID_IF_KNOWN",
+  "title": "Early Austin recommendation conversation",
+  "started_at": null,
+  "turns": [
+    {
+      "turn_index": 0,
+      "speaker": "user",
+      "timestamp": null,
+      "content": "[IMPORT THE EXACT ORIGINAL USER MESSAGE HERE; DO NOT GUESS]",
+      "content_sha256": null,
+      "provenance": "original_export_or_device_storage"
+    },
+    {
+      "turn_index": 1,
+      "speaker": "assistant",
+      "timestamp": null,
+      "content": "[IMPORT THE EXACT ORIGINAL ASSISTANT RESPONSE HERE; DO NOT GUESS]",
+      "content_sha256": null,
+      "provenance": "original_export_or_device_storage"
+    }
+  ],
+  "import_status": "template_only_not_an_actual_conversation"
+}

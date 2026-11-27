@@ -1,0 +1,102 @@
+B1 FILE FORMAT — VERSION 1.0
+
+File extension: .b1
+Byte order: big-endian
+Bit numbering: most-significant bit first within each byte
+
+1. FILE HEADER
+
+Offset  Size  Field
+0       2     Magic: 42 31 ("B1")
+2       4     Block count: unsigned 32-bit integer
+
+2. BLOCK FORMAT
+
+Each block is:
+
+Offset  Size  Field
+0       1     Type
+1       1     Flags
+2       4     Bit count: unsigned 32-bit integer
+6       N     Packed payload, where N = ceil(bit_count / 8)
+
+The final byte is padded with zero bits when bit_count is not a multiple of 8.
+Only the first bit_count bits are meaningful.
+
+3. BLOCK TYPES
+
+01  Raw binary data
+02  Text / encoded bytes
+03  Unsigned integer
+04  Compressed data
+05  Nested B1 file
+06  Checksum / integrity data
+07  Metadata
+08  Reference / pointer
+09-FF Reserved for future use
+
+4. FLAGS
+
+00 = No special flags
+
+Bits in the flags byte are reserved for future features.
+Unknown flags should cause a decoder to reject the affected block unless
+the decoder explicitly supports forward-compatible handling.
+
+5. CHECKSUM
+
+A file may end with a CRC-32 integrity block (type 06).
+
+The CRC-32 is calculated over all preceding file bytes, including:
+- B1 magic
+- block count
+- every preceding block header
+- every preceding block payload
+
+The CRC-32 value is stored as a 32-bit big-endian value in the checksum block.
+
+6. EXAMPLE
+
+Header:
+42 31 00 00 00 02
+
+Block 1:
+01 00 00 00 00 18 9A 9A D5
+
+Block 2:
+01 00 00 00 00 0D 5A 3C
+
+Combined conceptual file:
+
+42 31 00 00 00 02
+01 00 00 00 00 18 9A 9A D5
+01 00 00 00 00 0D 5A 3C
+
+Decoded:
+
+B1
+2 blocks
+
+Block 1
+Type: raw binary
+Flags: 00
+Bit count: 24
+Data: 100110101001101011010101
+
+Block 2
+Type: raw binary
+Flags: 00
+Bit count: 13
+Data: 0101101001111
+
+7. DESIGN PRINCIPLES
+
+- The format is bit-oriented.
+- Every block carries its own exact bit length.
+- Blocks may have different lengths.
+- Blocks may be nested.
+- Unknown future block types may be skipped when their length is known.
+- CRC-32 provides optional corruption detection.
+- Reserved values allow the format to evolve without changing the B1 magic.
+
+This is the working B1 v1.0 specification.

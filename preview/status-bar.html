@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Lauren Working Status Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:#101528;color:#f4f2ff;font:15px/1.5 system-ui,sans-serif}
+main{width:min(700px,100%);margin:7vh auto;padding:clamp(20px,5vw,34px);border:1px solid #473779;border-radius:20px;background:#1b2040;box-shadow:0 20px 60px #0006}
+.kicker{color:#c8b7ff;font-size:11px;font-weight:800;letter-spacing:.14em}h1{margin:8px 0;font-size:clamp(26px,5vw,36px)}p{color:#c9c5dc}.warning{border:1px solid #78612a;background:#302817;padding:12px 14px;border-radius:12px;color:#ffe5a5;margin:18px 0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.actions button{padding:10px 13px;border-radius:10px;border:1px solid #7864bd;background:#382b68;color:#fff;font:650 13px system-ui;cursor:pointer}.actions button.primary{background:#694bd0}.actions button:focus-visible{outline:3px solid white;outline-offset:2px}.status{font-size:12px;color:#c5b7ff;margin-top:16px}
+</style></head><body><main><div class="kicker">LAUREN · ENGINEERING DOCK</div><h1>Purple working-status bar</h1>
+<p>A bottom status bar for real task progress, connection interruption, reconnection checks, errors, and completion.</p>
+<div class="warning"><strong>Preview only:</strong> Buttons simulate events. They do not run Lauren tasks, call Cloudflare, send notifications, or deploy code.</div>
+<div class="status" id="state" aria-live="polite">State: idle</div>
+<div class="actions"><button class="primary" id="queue">Queue task</button><button id="start">Start task</button><button id="stage">Next stage</button><button id="blocked">Simulate blocked</button><button id="offline">Simulate network loss</button><button id="online">Simulate reconnect</button><button id="complete">Complete</button><button id="fail">Simulate error</button><button id="clear">Clear</button></div>
+</main>
+<script src="../src/ui/lauren-work-status.js"></script>
+<script>
+(()=>{const S=window.LaurenWorkStatus,stages=S.stages;let i=0;const out=document.getElementById('state');
+const show=()=>{const s=S.getState();out.textContent='State: '+s.status+(s.stage?' · '+s.stage:'')+(s.detail?' — '+s.detail:'');};S.onChange(show);
+document.getElementById('queue').onclick=()=>S.queue({taskId:'preview-task',title:'Review Lauren interface',detail:'Waiting for a task runner'});
+document.getElementById('blocked').onclick=()=>S.block('Preview event: GitHub write permission is unavailable.');
+document.getElementById('start').onclick=()=>{i=0;S.start({taskId:'preview-task',title:'Checking Lauren interface',stage:stages[0],detail:'Reading project files'});};
+document.getElementById('stage').onclick=()=>{if(S.getState().status!=='running')return;i=Math.min(i+1,stages.length-1);S.update({stage:stages[i],detail:'Preview event: '+stages[i]});};
+document.getElementById('offline').onclick=()=>S.connectionLost('Preview event: network connection interrupted.');
+document.getElementById('online').onclick=()=>S.reconnecting('Preview event: connection restored. No backend is connected in this demo.');
+document.getElementById('complete').onclick=()=>S.complete({result:'Preview task complete. No live code changed.'});
+document.getElementById('fail').onclick=()=>S.fail('Preview error: test task failed.');
+document.getElementById('clear').onclick=()=>S.clear();show();})();
+</script></body></html>

@@ -1,0 +1,198 @@
+B2 BIT FABRIC — CONCEPT SPECIFICATION v0.1
+
+Goal
+----
+B2 extends B1 from a binary container into a layered bit-native data fabric.
+The design is intentionally modular: a B2 file can describe data, relationships,
+transformations, and nested layers without requiring fixed application semantics.
+
+CORE IDEA
+---------
+A B2 file is a graph of typed bit blocks rather than merely a linear byte stream.
+
+Every block has:
+    ID        - stable block identifier
+    TYPE      - what the block represents
+    FLAGS     - capabilities/options
+    LENGTH    - exact meaningful bit count
+    PARENT    - optional relationship to another block
+    PAYLOAD   - packed bits
+
+A block can therefore reference another block without duplicating it.
+
+PROPOSED HEADER
+---------------
+Magic       2 bytes     42 32              "B2"
+Version     1 byte      01
+Flags       1 byte
+Block count 4 bytes     uint32, big-endian
+Root ID     8 bytes     uint64
+
+HEADER = 16 bytes
+
+BLOCK HEADER
+------------
+Block ID    8 bytes     uint64
+Parent ID   8 bytes     uint64
+Type        2 bytes     uint16
+Flags       2 bytes     uint16
+Bit count   8 bytes     uint64
+
+Block header = 28 bytes.
+
+PAYLOAD
+-------
+ceil(bit_count / 8) bytes.
+Bits are packed MSB-first.
+Unused bits in the final byte MUST be zero.
+
+TYPE SPACE
+----------
+0x0001 RAW_BITS       raw bitstream
+0x0002 TEXT           UTF-8 text
+0x0003 UINT           unsigned integer
+0x0004 CONTAINER      ordered list of child block IDs
+0x0005 TRANSFORM      transformation description
+0x0006 REFERENCE      reference to another block
+0x0007 METADATA       key/value metadata
+0x0008 CHECKSUM       integrity information
+0x0009 SIGNATURE      authentication/signature information
+0x000A INDEX          lookup/index information
+0x000B PATCH          delta/patch information
+0x000C STREAM         append-oriented stream
+0x000D SCHEMA         schema describing another block
+0x000E B1_COMPAT     embedded B1 file
+0x000F B2_CONTAINER   embedded B2 file
+
+0x0100-0x7FFF = application-defined
+0x8000-0xFFFF = experimental
+
+LAYER MODEL
+-----------
+A CONTAINER block contains child IDs.
+
+Example:
+
+Root
+ |
+ +-- metadata
+ |
+ +-- container
+      |
+      +-- raw bits
+      +-- transform
+      +-- compressed data
+      +-- another container
+             |
+             +-- nested data
+
+The graph may be a tree, DAG, or a simple linear chain.
+
+TRANSFORM MODEL
+---------------
+A TRANSFORM block does not execute arbitrary machine code.
+Instead it describes a named, deterministic operation.
+
+Suggested transform IDs:
+
+01  XOR_MASK
+02  BIT_REVERSE
+03  BIT_ROTATE
+04  CONCAT
+05  SLICE
+06  PACK
+07  UNPACK
+08  COMPRESS
+09  DECOMPRESS
+0A  HASH
+0B  ENCODE
+0C  DECODE
+
+A transform references input block IDs and produces an output block ID.
+
+This creates a reproducible data pipeline without embedding executable code.
+
+CONTENT ADDRESSING
+------------------
+A block may optionally use a content-derived ID.
+
+Recommended ID calculation:
+
+    ID = first 64 bits of SHA-256(
+            TYPE || FLAGS || BIT_COUNT || PAYLOAD
+        )
+
+This permits duplicate blocks to be recognized and shared.
+
+INTEGRITY
+---------
+A CHECKSUM block can contain:
+    algorithm
+    covered block IDs
+    digest
+
+Recommended baseline:
+    SHA-256 for strong integrity
+    CRC-32 for cheap corruption detection
+
+A file may contain multiple integrity blocks.
+
+FORWARD COMPATIBILITY
+---------------------
+Unknown block types can be skipped because the block length is explicit.
+
+Unknown optional blocks should not prevent extraction of known data.
+
+SELF-DESCRIPTION
+----------------
+A SCHEMA block can describe:
+    field names
+    types
+    expected bit lengths
+    relationships
+    transform chains
+
+A B2 file can therefore carry its own decoding description.
+
+STREAMING
+---------
+A STREAM block permits append-oriented data.
+
+A stream can be represented as a sequence of block IDs instead of requiring
+the entire payload to be contiguous.
+
+PATCHING
+--------
+A PATCH block describes changes from one block to another.
+
+This allows large files to be updated by transmitting only changed bit ranges.
+
+SECURITY RULE
+-------------
+B2 never treats a payload as executable code by default.
+TRANSFORM blocks are declarative only.
+
+REFERENCE IMPLEMENTATION TARGET
+--------------------------------
+The reference implementation should provide:
+
+    b2.create()
+    b2.add_bits()
+    b2.add_text()
+    b2.add_container()
+    b2.add_reference()
+    b2.add_transform()
+    b2.add_schema()
+    b2.hash()
+    b2.verify()
+    b2.extract()
+    b2.render_graph()
+
+DESIGN PRINCIPLE
+----------------
+B1 stores bits.
+
+B2 stores:
+    bits + meaning + relationships + transformations + integrity.
+
+The original B1 format remains embeddable through B1_COMPAT blocks.

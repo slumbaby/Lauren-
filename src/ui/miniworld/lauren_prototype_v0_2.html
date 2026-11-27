@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lauren — Mini-World & Creative Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d33;--line:#2b3958;--ink:#edf2ff;--muted:#aab6d0;--accent:#9b8cff;--green:#72d6b1;--amber:#f4c77b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#20294b,var(--bg) 48%);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+h1,h2,h3,p{margin-top:0}h1{font-size:28px;margin-bottom:4px}h2{font-size:20px}h3{font-size:16px}
+.sub,.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;margin:22px 0}.tabs button,.actions button,button{background:#202c49;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:10px;cursor:pointer}
+button.primary{background:#6255bd;border-color:#8175df}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#18233d,#111a2e);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.scene{min-height:280px;border-radius:14px;border:1px solid #3b4770;background:radial-gradient(ellipse at 50% 100%,#344a62,#1a2945 60%,#121c33);display:flex;align-items:center;justify-content:center;gap:28px;padding:24px;position:relative;overflow:hidden}
+.avatar{width:110px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.orb{width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#c5b8ff,#7266d8);box-shadow:0 0 36px #9587ff66;display:grid;place-items:center;color:#19152e;font-size:28px}.mini .orb{background:linear-gradient(145deg,#b4e5dc,#4b9f9b)}.avatar small{color:#e4eaff}.scene-note{position:absolute;left:14px;bottom:10px;color:#c0cbe3;font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.status{padding:10px 12px;background:#0e1729;border:1px solid var(--line);border-radius:10px;margin:10px 0;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;background:#0c1527;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}
+.task{padding:12px;border:1px solid var(--line);border-radius:11px;margin:9px 0;background:#101a2d}.tasktop{display:flex;justify-content:space-between;gap:10px}.tag{font-size:11px;border-radius:99px;padding:3px 8px;background:#293654;color:#dce5ff}.tag.done{background:#174638;color:#baf3dc}.tag.paused{background:#4c3b20;color:#ffe2a6}
+.log{max-height:220px;overflow:auto}.log p{font-size:13px;margin:0;padding:8px 0;border-bottom:1px solid #27334e;color:var(--muted)}
+.hidden{display:none}.notice{border-left:3px solid var(--amber);padding:9px 12px;background:#332b1c;color:#f4dfb8;border-radius:5px;font-size:13px}
+@media(max-width:760px){main{padding:15px}.grid{grid-template-columns:1fr}.scene{min-height:230px}.avatar{width:90px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Lauren</h1><div class="sub">Mini-World · Creative Studio · prototype v0.2</div></div><span class="pill">LOCAL PROTOTYPE · NOT AN AI RUNTIME</span></header>
+<div class="tabs"><button class="primary" data-tab="world">Mini-World</button><button data-tab="studio">Creative Studio</button></div>
+<section id="world">
+<div class="grid">
+<div class="panel"><h2>Private Mini-World</h2><div class="scene">
+<div class="avatar"><div class="orb">L</div><small>Lauren</small></div><div class="avatar mini" id="miniAvatar"><div class="orb">J</div><small>Mini Jacob</small></div>
+<div class="scene-note">Illustrative scene — avatars are placeholders</div></div>
+<div class="controls"><button id="join" class="primary">Join world</button><button id="leave">Leave world</button><button id="miniToggle">Hide Mini Jacob</button></div>
+<div class="status" id="presence">You are not currently present. Mini Jacob is present.</div>
+<div class="notice">Mini Jacob is a user-directed avatar representation, not your consciousness, thoughts, or an independent mind. This prototype does not connect to a live person or remote service.</div></div>
+<div class="panel"><h2>World activity</h2><p class="muted">A bounded local activity queue. Activities only advance while this page is open and the local activity switch is on.</p>
+<label for="activityName">New activity</label><input id="activityName" maxlength="100" placeholder="e.g. Organize the garden area">
+<div class="controls"><button id="addActivity" class="primary">Add activity</button><button id="runToggle">Start local activity loop</button></div>
+<div class="status" id="loopStatus">Activity loop paused. No background execution.</div>
+<div id="queue"></div></div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>World journal</h2><div class="log" id="journal"></div><div class="controls"><button id="export">Export world data (.json)</button><button id="reset">Reset local prototype data</button></div></div>
+</section>
+<section id="studio" class="hidden">
+<div class="grid"><div class="panel"><h2>Creative Studio</h2><p class="muted">Prompt planning and review workflow. Generation is not connected in this build.</p>
+<label for="prompt">Describe the image or video</label><textarea id="prompt" placeholder="Describe subject, setting, action, camera, lighting, and mood..."></textarea>
+<label for="kind">Output type</label><select id="kind"><option>Image</option><option>Cinematic video</option></select>
+<label for="style">Visual direction</label><select id="style"><option>Cinematic realism</option><option>Illustrated fantasy</option><option>Documentary</option><option>Minimal product visual</option></select>
+<div class="controls"><button id="review" class="primary">Review prompt</button><button id="revise">Suggest a clearer prompt</button></div></div>
+<div class="panel"><h2>Review results</h2><div id="reviewResult" class="status">No review yet.</div><label>Suggested revision</label><textarea id="revision" readonly placeholder="A revised prompt will appear here."></textarea><div class="notice">No image/video file is generated here. A provider adapter, credentials, safety controls, and output inspection pipeline are still required.</div></div></div>
+</section>
+</main>
+<script>
+(() => {
+'use strict';
+const KEY='lauren.prototype.v02';
+const now=()=>new Date().toISOString();
+const fresh=()=>({schema:2,joined:false,miniPresent:true,loopEnabled:false,queue:[],journal:[],updatedAt:now()});
+function load(){
+  try { const raw=localStorage.getItem(KEY); if(!raw)return fresh(); const x=JSON.parse(raw);
+    if(!x||x.schema!==2||!Array.isArray(x.queue)||!Array.isArray(x.journal))return fresh();
+    // A running task cannot silently resume after a reload; require an explicit restart.
+    x.queue=x.queue.map(t=>t.status==='running'?{...t,status:'paused',updatedAt:now()}:t);
+    x.loopEnabled=false; return x;
+  } catch(e){return fresh();}
+}
+let state=load();
+const $=id=>document.getElementById(id);
+function record(message){state.journal.unshift({at:now(),message});state.journal=state.journal.slice(0,100);}
+function save(){state.updatedAt=now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){$('loopStatus').textContent='Storage write failed: '+e.message;}render();}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ $('presence').textContent=(state.joined?'You are present in the world.':'You are not currently present.')+' Mini Jacob is '+(state.miniPresent?'present.':'hidden.');
+ $('miniAvatar').classList.toggle('hidden',!state.miniPresent);
+ $('miniToggle').textContent=state.miniPresent?'Hide Mini Jacob':'Show Mini Jacob';
+ $('loopStatus').textContent=state.loopEnabled?'Local activity loop running while this page remains open.':'Activity loop paused. No background execution.';
+ $('runToggle').textContent=state.loopEnabled?'Pause local activity loop':'Start local activity loop';
+ $('queue').innerHTML=state.queue.length?state.queue.map(t=>`<div class="task"><div class="tasktop"><strong>${esc(t.title)}</strong><span class="tag ${t.status==='completed'?'done':t.status==='paused'?'paused':''}">${esc(t.status)}</span></div><small class="muted">Created ${esc(t.createdAt)} · Updated ${esc(t.updatedAt)}</small><div class="controls">${t.status!=='completed'?`<button data-action="start" data-id="${esc(t.id)}">Start</button><button data-action="complete" data-id="${esc(t.id)}">Complete</button><button data-action="pause" data-id="${esc(t.id)}">Pause</button>`:''}<button data-action="delete" data-id="${esc(t.id)}">Delete</button></div></div>`).join(''):'<p class="muted">No activities yet.</p>';
+ $('journal').innerHTML=state.journal.length?state.journal.map(e=>`<p>${esc(e.at)} — ${esc(e.message)}</p>`).join(''):'<p class="muted">No recorded events.</p>';
+}
+function taskAction(action,id){const t=state.queue.find(x=>x.id===id);if(!t)return;
+ if(action==='delete'){state.queue=state.queue.filter(x=>x.id!==id);record('Deleted activity: '+t.title);}
+ else if(action==='start'){t.status='running';t.updatedAt=now();record('Started activity: '+t.title);}
+ else if(action==='pause'){t.status='paused';t.updatedAt=now();record('Paused activity: '+t.title);}
+ else if(action==='complete'){t.status='completed';t.updatedAt=now();record('Marked complete: '+t.title);}
+ save();
+}
+$('join').onclick=()=>{state.joined=true;record('User joined the world.');save();};
+$('leave').onclick=()=>{state.joined=false;record('User left the world.');save();};
+$('miniToggle').onclick=()=>{state.miniPresent=!state.miniPresent;record('Mini Jacob '+(state.miniPresent?'shown':'hidden')+'.');save();};
+$('addActivity').onclick=()=>{const title=$('activityName').value.trim();if(!title)return;const t={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,status:'queued',createdAt:now(),updatedAt:now()};state.queue.push(t);record('Added activity: '+title);$('activityName').value='';save();};
+$('queue').onclick=e=>{const b=e.target.closest('button[data-action]');if(b)taskAction(b.dataset.action,b.dataset.id);};
+$('runToggle').onclick=()=>{state.loopEnabled=!state.loopEnabled;record(state.loopEnabled?'Enabled local activity loop.':'Paused local activity loop.');save();};
+const timer=setInterval(()=>{if(!state.loopEnabled)return;const t=state.queue.find(x=>x.status==='queued');if(!t)return;t.status='running';t.updatedAt=now();record('Local loop started: '+t.title);save();},5000);
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lauren-world-data.json';a.click();URL.revokeObjectURL(a.href);};
+$('reset').onclick=()=>{if(!confirm('Delete this prototype’s local world data?'))return;state=fresh();record('Local prototype data reset.');save();};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('primary',x===b));$('world').classList.toggle('hidden',b.dataset.tab!=='world');$('studio').classList.toggle('hidden',b.dataset.tab!=='studio');});
+function analyzePrompt(){const p=$('prompt').value.trim();const issues=[];if(p.length<30)issues.push('Add more subject and scene detail.');if(!/\b(camera|wide shot|close-up|tracking|pan|dolly|angle)\b/i.test(p))issues.push('Specify camera framing or movement.');if(!/\b(light|lighting|sunset|daylight|shadow|neon)\b/i.test(p))issues.push('Specify lighting.');if(!/\b(mood|atmosphere|dramatic|calm|tense|joyful)\b/i.test(p))issues.push('Specify mood or atmosphere.');return {p,issues};}
+$('review').onclick=()=>{const r=analyzePrompt();$('reviewResult').textContent=r.p?(r.issues.length?'Review found '+r.issues.length+' improvement areas: '+r.issues.join(' '):'Prompt includes a subject description and camera, lighting, and mood cues.'): 'Enter a prompt first.';};
+$('revise').onclick=()=>{const r=analyzePrompt();if(!r.p){$('revision').value='Enter a prompt first.';return;}const add=[];if(!/\b(camera|wide shot|close-up|tracking|pan|dolly|angle)\b/i.test(r.p))add.push('Use a deliberate cinematic camera angle and controlled movement');if(!/\b(light|lighting|sunset|daylight|shadow|neon)\b/i.test(r.p))add.push('with soft directional lighting and defined shadows');if(!/\b(mood|atmosphere|dramatic|calm|tense|joyful)\b/i.test(r.p))add.push('to create a clear, consistent atmosphere');$('revision').value=r.p+(add.length?'. '+add.join('; ')+'.':'');};
+window.__laurenTest={getState:()=>JSON.parse(JSON.stringify(state)),taskAction,analyzePrompt,load};
+render();
+})();
+</script></body></html>

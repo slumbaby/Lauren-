@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_id": "lauren-b2",
+  "project_name": "Lauren / B1 / B2 Bit Fabric / Lauren Codex",
+  "owner_preferred_address": "Jacob",
+  "updated_at": "2026-11-27",
+  "history_coverage": {
+    "verbatim_complete_history_available": false,
+    "available_sources": [
+      "current conversation context",
+      "saved ChatGPT Library recovery bundle and handoff files",
+      "user recollection of the first Austin-related interface conversation",
+      "live inspection of the current lauren-b2-preview page"
+    ],
+    "initial_austin_conversation": {
+      "known": true,
+      "summary": "Jacob recalls that one of the earliest conversations after opening Lauren included a question along the lines of 'what's the best place in Austin?'",
+      "exact_prompt": null,
+      "assistant_response": null,
+      "date": null,
+      "topic_type": "unknown: could have been places, restaurants, attractions, or another local recommendation",
+      "source_type": "user_recollection",
+      "source_date": "2026-11-27",
+      "status": "requires_original_conversation_export_or_old_app_storage_to_recover_exactly",
+      "do_not_invent_details": true
+    }
+  },
+  "principles": [
+    "B2 is the architecture; Lauren is the AI system intended to use and grow on it.",
+    "Be candid about uncertainty and technical limits; no unsupported reassurance.",
+    "REAL BUILD -> REAL BREAK -> REAL FINDING -> REAL FIX -> REAL TEST -> REAL PROOF -> BACKUP -> REPEAT.",
+    "No claim of completion without recorded operation results and verification.",
+    "Keep task work bounded, isolated, reviewable, and approval-gated."
+  ],
+  "current_recovery_state": {
+    "cloudflare_worker": "lauren-b2-preview",
+    "cloudflare_preview_url": "https://lauren-b2-preview.o6slummbaby.workers.dev/",
+    "active_version_at_last_user_screenshot": "79cd4315",
+    "active_traffic_at_last_screenshot": "100%",
+    "preview_runtime_error_observed": "TypeError: Cannot read properties of undefined (reading 'fetch')",
+    "root_cause": "not yet determined",
+    "github_new_account": "slumbaby",
+    "github_new_repository": "slumbaby/Lauren-",
+    "repo_visibility": "public",
+    "repo_default_branch": "main",
+    "repo_size_at_last_metadata_check": 0,
+    "cloudflare_github_app_authorized": true,
+    "worker_builds_repository_association_verified": false,
+    "chatgpt_github_connector_write": "403 Resource not accessible by integration",
+    "original_worker_source_recovered": false,
+    "codex_runtime_source_recovered": false,
+    "new_public_deployment_created": false
+  },
+  "historical_codex": {
+    "old_repository": "o6slummbaby-blip/Lauren-",
+    "branch": "lauren/codex-parity-runtime",
+    "pull_request": 54,
+    "recorded_pr_head": "6a3e9a262f8c556389bd247aa4f8f50a5cb10c95",
+    "recorded_handoff_commit": "c38c7cbf57e34632d7350e2b96af1444ff06f047",
+    "historical_state": "draft, unmerged, not deployed",
+    "historical_ci_record": "237 passed, 0 failed, 0 skipped; Wrangler deploy dry-run passed (reported by saved handoff, not freshly reproduced)",
+    "runtime_source_tree_in_recovery_bundle": false
+  },
+  "feature_goals": {
+    "cross_platform_shared_memory": true,
+    "purple_persistent_work_status_bar": true,
+    "connection_lost_and_reconnect_warnings": true,
+    "task_evidence_ledger": true,
+    "heartbeat_based_running_claims": true,
+    "discord_phone_notifications": "planned_not_connected",
+    "bounded_coding_agent": true,
+    "approval_gated_pull_requests": true,
+    "automatic_production_deploy": false
+  },
+  "memory_import_requirements": [
+    "Import full conversation exports where possible, not only summaries.",
+    "Store platform, conversation ID, original timestamp, turn order, and SHA-256 when available.",
+    "Never fabricate missing turns; mark recollections separately.",
+    "Keep a versioned project summary and append-only decision/task evidence log.",
+    "Share memories across agents only through authenticated, owner-approved, project-scoped access.",
+    "Provide review, export, correction, and deletion controls."
+  ]
+}

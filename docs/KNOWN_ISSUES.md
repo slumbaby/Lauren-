@@ -1,0 +1,9 @@
+# Known recovered-source issues (not silently changed)
+
+1. **B2 empty-file decoder minimum length:** `src/formats/b2_bit_fabric.py` rejects inputs shorter than 24 bytes, although the documented B2 v1 header is 16 bytes. A valid empty B2 container is therefore rejected. A regression test currently records the defect; it is not treated as a fixed behavior.
+2. **B1 CRC/padding validation:** the early `src/formats/b1_format.py` is preserved as recovered. Its `verify_crc` assumes a 10-byte CRC block at the very end and does not enforce all malformed placement/padding cases described by the later audit. Do not use it as the hardened production parser.
+3. **B2 Studio scope:** `src/storage/b2_studio.py` and `b2_storage.py` are local Python/SQLite prototypes bound to loopback by default. They are not the Lauren AI Worker, do not provide the Codex runtime, and are not ready to expose publicly.
+4. **B2 storage header initialization:** the recovered `b2_storage.py` passed an 8-byte byte-string into the 64-bit integer root-ID field in `new_b2()`, causing `struct.error` before a new B2 file could be created. The working copy now passes integer `0`; the original archive is unchanged, and a regression test covers creation/import.
+5. **Codex source missing:** PR #54 and its source tree are not in the recovery archives. The handoff preserves exact branch/commit and prior CI references, but not the implementation files. Do not rebuild from guesses or mark Codex restored.
+6. **Original Cloudflare Worker source missing:** the deployed `lauren-b2-preview` source/configuration and bindings have not yet been recovered into this repository. No production deployment workflow is included intentionally.
+7. **Shared memory is a design, not live infrastructure:** `memory/schema.sql` and proposed API contracts are not deployed to D1 or Durable Objects. The current live interface previously indicated device-local conversation history.
